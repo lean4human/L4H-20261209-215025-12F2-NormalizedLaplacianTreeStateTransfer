@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here a tree is a connected acyclic simple undirected graph. The vertex set may be labelled $0,\\ldots,n-1$, where $n\\ge 4$.",
+      "id": "tree-domain",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be a finite unweighted tree, with adjacency matrix $A$ and diagonal degree matrix $D$. Define its normalized Laplacian $\\mathcal{L}$ and the corresponding continuous-time quantum walk $U(t)$ by\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$",
+      "id": "normalized-laplacian",
+      "lean_fragment": "diagonal (fun i => ((Real.sqrt (G.degree i))⁻¹ : ℂ)) * G.lapMatrix ℂ *\n    diagonal (fun i => ((Real.sqrt (G.degree i))⁻¹ : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its normalized Laplacian $\\mathcal{L}$ and the corresponding continuous-time quantum walk $U(t)$ by\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$",
+      "id": "quantum-walk",
+      "lean_fragment": "NormedSpace.exp ((Complex.I * (t : ℂ)) • CoutinhoBaptistaTarget.normalizedLaplacian G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect state transfer from $a$ to $b$ means that there exist a real time $\\tau$ and a complex scalar $\\lambda$ with $|\\lambda|=1$ such that $U(\\tau)e_a=\\lambda e_b$.",
+      "id": "perfect-state-transfer",
+      "lean_fragment": "∃ τ : ℝ, ∃ c : ℂ, ‖c‖ = 1 ∧\n    CoutinhoBaptistaTarget.walk G τ *ᵥ Pi.single a 1 = c • Pi.single b 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such tree with at least four vertices and every pair of distinct vertices $a,b$, there is no perfect state transfer from $a$ to $b$? This is the conjecture excluding the paths on two and three vertices.",
+      "id": "universal-exclusion",
+      "lean_fragment": "G.IsTree → ∀ a b : Fin n, a ≠ b → ¬ CoutinhoBaptistaTarget.PST G a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a6d988459c61b7351d2c82a91ad239044da3935",
+  "reading": {
+    "en": {
+      "contribution": "The target records the universal conjecture. The fixed TrureTuring result supplies an exact counterexample on 17 vertices with transfer from vertex 0 to vertex 1 at time $3\\pi$ and phase one.",
+      "credit": "Gabriel Coutinho and Pedro Ferreira Baptista posed the conjecture in §5 of their 2022 preprint and proved necessary conditions in §4. TrureTuring formalized the refutation.",
+      "motivation": "Trees use the fewest edges needed for connectivity and provide a setting for studying exact quantum state transfer under the normalized Laplacian.",
+      "statement": "Let $T$ be a finite unweighted tree, with adjacency matrix $A$ and diagonal degree matrix $D$. Define its normalized Laplacian $\\mathcal{L}$ and the corresponding continuous-time quantum walk $U(t)$ by\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$\nFor a vertex $a$, let $e_a$ be its coordinate unit vector. Perfect state transfer from $a$ to $b$ means that there exist a real time $\\tau$ and a complex scalar $\\lambda$ with $|\\lambda|=1$ such that $U(\\tau)e_a=\\lambda e_b$.\n\nIs it true that for every such tree with at least four vertices and every pair of distinct vertices $a,b$, there is no perfect state transfer from $a$ to $b$? This is the conjecture excluding the paths on two and three vertices.",
+      "title": "Coutinho–Baptista conjecture on perfect state transfer in trees under the normalized Laplacian"
+    },
+    "zh": {
+      "contribution": "题仓目标固定原文的全称猜想。TrureTuring 的固定声明给出十七顶点树，在时间 $3\\pi$ 以相位一从顶点 0 精确转移至顶点 1。",
+      "credit": "Gabriel Coutinho 与 Pedro Ferreira Baptista 在 2022 年预印本第 5 节提出猜想，在第 4 节给出必要条件。TrureTuring 完成了形式化否证。",
+      "motivation": "树用最少的边保持连通。作者借此研究归一化拉普拉斯量子行走能否在两个不同的顶点间精确转移状态。",
+      "statement": "设 $T$ 为有限无权树，$A$ 为其邻接矩阵，$D$ 为以各顶点的度为对角元的矩阵。定义归一化拉普拉斯矩阵 $\\mathcal{L}$ 及相应的连续时间量子行走 $U(t)$\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$\n对顶点 $a$，记其坐标单位向量为 $e_a$。若存在实数时间 $\\tau$ 和满足 $|\\lambda|=1$ 的复数 $\\lambda$，使得 $U(\\tau)e_a=\\lambda e_b$，就称从 $a$ 到 $b$ 发生完美态转移。\n\n对每棵至少有四个顶点的这样的树和任意两个不同顶点 $a,b$，是否都不会发生从 $a$ 到 $b$ 的完美态转移？这是原文排除二顶点和三顶点路径后的猜想。",
+      "title": "Coutinho–Baptista 关于树上归一化拉普拉斯完美态转移的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215025-12F2-NormalizedLaplacianTreeStateTransfer",
+  "review_scope": {
+    "boundary_cases": "The two small paths are excluded by the size bound. The one-vertex case has no distinct pair. Time zero cannot realize transfer between distinct coordinate states.",
+    "correspondence": {
+      "conclusion": "For every graph and endpoint pair in the stated domain, there is no real time and unit complex phase producing the specified vector equality. The Lean target states this universal exclusion.",
+      "correspondence": "Fin n labels the finite vertex set, IsTree records the tree conditions, and the matrix and vector operations give the paper's formulas. Negating this proposition expresses the later refutation.",
+      "definitions": "Section 2, p. 2 defines the degree-normalized Laplacian and the positive-sign exponential in equation (1). Section 3, p. 4 defines exact transfer of a coordinate state to another up to a complex unit phase.",
+      "hypotheses": "The graphs are finite, undirected and unweighted trees with at least four vertices. The endpoints are distinct and can be in either relation to the bipartition.",
+      "reviewer": "site-review-9V9djEroPlmvqwDcDVK3jAqrcA4HAZdKK08-UeQRjpQ",
+      "scope": "The source conjecture concerns normalized-Laplacian perfect state transfer across both bipartition cases. Section 4 gives necessary conditions and separately recalls a question with the adjacency matrix Hamiltonian.",
+      "source_statement": "The final paragraph of §5, p. 13 of arXiv:2209.04668v1 conjectures that apart from the paths on two and three vertices, no tree admits perfect state transfer under the normalized Laplacian. Section 4, p. 9 introduces the same question."
+    },
+    "dependencies": "The target imports Mathlib for graphs and complex matrix analysis. TrureTuring supplies the pinned declaration used by the disproof submission.",
+    "domains": "The graph is a finite simple undirected tree with natural-number size and vertices indexed by Fin n. The walk takes real times and acts on complex coordinate vectors.",
+    "nonvacuity": "The four-vertex path satisfies the size and tree constraints and has distinct endpoints. The pinned 17-vertex tree supplies a pair satisfying the transfer predicate itself.",
+    "preparer": "site-publication-4a6d988459c61b7351d2c82a91ad239044da3935",
+    "reviewer": "site-review-9V9djEroPlmvqwDcDVK3jAqrcA4HAZdKK08-UeQRjpQ",
+    "source_sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99",
+    "target_digest": "5d034309575705b9d75f81c9cd84eb48237d025a8a85dc14300fb58b5a34e493"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Coutinho",
+      "Pedro Ferreira Baptista"
+    ],
+    "locator": "§5, Conclusion, final paragraph, pp. 12–13, with the conjecture on p. 13. See §4, p. 9, for the earlier formulation, §2, p. 2, equation (1) and its preceding definitions for the Hamiltonian and evolution, and §3, p. 4, for the definition of perfect state transfer.",
+    "path": "README.md",
+    "prior_credit": "Coutinho and Baptista proposed the conjecture in their 2022 preprint and proved necessary conditions for transfer on trees in §4. TrureTuring formalized a refutation using a tree on seventeen vertices with perfect state transfer at time $3\\pi$.",
+    "revision": "4a6d988459c61b7351d2c82a91ad239044da3935",
+    "sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99"
+  },
+  "source_digest": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99",
+  "sources": {
+    "README.md": {
+      "sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix.Norms.L2Operator\n\n/-- The normalized Laplacian, with inverse square roots of the vertex degrees. -/\nnoncomputable def CoutinhoBaptistaTarget.normalizedLaplacian {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℂ :=\n  diagonal (fun i => ((Real.sqrt (G.degree i))⁻¹ : ℂ)) * G.lapMatrix ℂ *\n    diagonal (fun i => ((Real.sqrt (G.degree i))⁻¹ : ℂ))\n\n/-- The positive-sign continuous quantum walk generated by the normalized Laplacian. -/\nnoncomputable def CoutinhoBaptistaTarget.walk {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp ((Complex.I * (t : ℂ)) • CoutinhoBaptistaTarget.normalizedLaplacian G)\n\n/-- Perfect state transfer from one coordinate state to another, up to a unit phase. -/\ndef CoutinhoBaptistaTarget.PST {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (a b : Fin n) : Prop :=\n  ∃ τ : ℝ, ∃ c : ℂ, ‖c‖ = 1 ∧\n    CoutinhoBaptistaTarget.walk G τ *ᵥ Pi.single a 1 = c • Pi.single b 1\n\n/-- Coutinho–Baptista's conjecture excluding the paths on two and three vertices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.IsTree → ∀ a b : Fin n, a ≠ b → ¬ CoutinhoBaptistaTarget.PST G a b\n",
+    "state": "preparing",
+    "target_digest": "5d034309575705b9d75f81c9cd84eb48237d025a8a85dc14300fb58b5a34e493"
+  },
+  "target_id": "proposition"
+}

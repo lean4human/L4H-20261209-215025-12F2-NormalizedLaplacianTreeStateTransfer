@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two- and three-vertex trees are exactly the two excluded paths. With zero or one vertex there is no distinct pair.",
+      "clause": "tree-domain",
+      "conclusion": "All trees in the source domain are covered up to vertex labelling, and the prohibition ranges over every eligible labelled presentation.",
+      "definitions": "SimpleGraph gives symmetric and irreflexive adjacency. IsTree requires connectedness and acyclicity, as in the frozen definition.",
+      "dependencies": "The finite index type and simple graph predicates come from Mathlib. Fin n also indexes the matrices and coordinate vectors.",
+      "hypotheses": "The size guard 4 ≤ n and the IsTree hypothesis isolate the eligible graphs. Decidable adjacency adds no restriction on a finite graph.",
+      "nonvacuity": "The four-vertex path meets the size and tree constraints and has distinct endpoints, so the hypotheses are jointly attainable.",
+      "quantifiers": "For every natural n at least four the target takes every simple graph on Fin n. Any finite tree can be indexed by Fin n, with decidable adjacency.",
+      "scope_and_credit": "The finite unweighted undirected domain comes from §1. The two small-path exceptions come from Coutinho and Baptista's conjecture in §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean's inverse is total even at zero. Isolated vertices lie outside the conjecture's connected tree domain, where the degrees are positive.",
+      "clause": "normalized-laplacian",
+      "conclusion": "Multiplying the two factors on either side of D − A in the stated order gives the paper's normalized Laplacian as a complex matrix.",
+      "definitions": "Each diagonal factor takes the reciprocal of the real square root of a vertex degree. G.lapMatrix ℂ has the matrix entries of D − A.",
+      "dependencies": "The construction uses Mathlib's degree, graph Laplacian and complex matrix multiplication, with square roots of real-valued degrees.",
+      "hypotheses": "Connectedness and at least four vertices ensure positive degrees, so all diagonal entries of the inverse square root exist as ordinary reciprocals.",
+      "nonvacuity": "In the four-vertex path the degrees are one and two, so both inverse-square-root diagonal factors are defined with positive entries.",
+      "quantifiers": "The construction associates one matrix to each graph G. The target uses it for every tree permitted by the size and connectivity assumptions.",
+      "scope_and_credit": "Coutinho and Baptista give this normalized Hamiltonian in §2, p. 2 immediately before equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the exponential is the identity. This time lies in the domain, and it cannot transfer between two distinct coordinate states.",
+      "clause": "quantum-walk",
+      "conclusion": "The resulting matrix is U(t) = exp(itℒ), retaining the positive sign of equation (1) and the full matrix as the exponential argument.",
+      "definitions": "Complex.I times the coerced real time scales the normalized Laplacian. NormedSpace.exp then takes the matrix exponential.",
+      "dependencies": "The exponential is Mathlib's NormedSpace.exp with the scoped L2 operator norm on matrices and the preceding graph Hamiltonian.",
+      "hypotheses": "The walk uses the graph's normalized Laplacian and real time. It adds no spectral or endpoint hypothesis.",
+      "nonvacuity": "The finite complex matrix exponential is defined for each t, including positive times and zero, on every eligible tree.",
+      "quantifiers": "The time variable t ranges over ℝ for each eligible graph. The transfer predicate can choose any real time for the fixed endpoint pair.",
+      "scope_and_credit": "The paper gives positive-sign evolution in §2, p. 2, equation (1), with the equivalent spectral expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero cannot transfer between distinct states. Since ℒ is real, conjugating the transfer equation interchanges positive and negative times and conjugates the phase.",
+      "clause": "perfect-state-transfer",
+      "conclusion": "The equality sends the coordinate state at a to the coordinate state at b up to one global unit phase, as in §3.",
+      "definitions": "Pi.single a 1 and Pi.single b 1 are the coordinate vectors. The norm of c is its complex modulus, and *ᵥ applies the matrix to the source vector.",
+      "dependencies": "The predicate uses the preceding walk, the complex modulus and matrix-vector multiplication on the coordinate vectors of §2.",
+      "hypotheses": "The same time and phase must give modulus one and full vector equality. The outer conjecture requires distinct vertices.",
+      "nonvacuity": "The pinned theorem exhibits transfer at the positive time 3π with phase one, satisfying both requirements for distinct vertices.",
+      "quantifiers": "For a fixed graph and endpoints a and b, PST existentially binds a real time τ and a complex scalar c inside the predicate.",
+      "scope_and_credit": "Section 3, p. 4 defines transfer using a complex unit λ. The authors subsequently derive phase one on this graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size guard removes the two exceptional paths. A one-vertex tree has no eligible pair, and equality a = b is excluded for every size.",
+      "clause": "universal-exclusion",
+      "conclusion": "wishpool_target_prop is the universal exclusion. A single eligible tree and distinct pair with exact transfer suffice to prove its negation.",
+      "definitions": "CoutinhoBaptistaTarget.PST invokes the normalized-Laplacian walk and exact coordinate-state equality fixed by the preceding definitions.",
+      "dependencies": "The target uses Mathlib and the local definitions. The fixed TrureTuring result supplies the negation for the later proof submission.",
+      "hypotheses": "The graph must be a tree of at least four vertices and the endpoints must be distinct. Either bipartition relation is allowed.",
+      "nonvacuity": "The four-vertex path supplies eligible graph and pair inputs. The fixed 17-vertex witness exercises the full transfer predicate.",
+      "quantifiers": "For every n ≥ 4, every tree on Fin n and every distinct pair a, b, the final proposition negates the existential time and phase in PST.",
+      "scope_and_credit": "Coutinho and Baptista pose the full conjecture in the final paragraph of §5. TrureTuring formalized the refutation at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "205a733f3ef5cb19fd1789dd1b18a19808bec38ae949397037719b5b058a6a87",
+  "repository": "lean4human/L4H-20261209-215025-12F2-NormalizedLaplacianTreeStateTransfer",
+  "reviewer_operation": "site-review-9V9djEroPlmvqwDcDVK3jAqrcA4HAZdKK08-UeQRjpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source review covers the finite unweighted tree domain, the two small-path exceptions, the two-sided degree normalization, the positive-sign exponential, the real-time exact transfer condition up to a complex unit phase and the universal exclusion over distinct vertices in either bipartition configuration. These are the full conjecture in §5 and its defining conditions in §§1–3. The adjacency-Hamiltonian question in §4 has its own source coordinate.",
+  "source_digest": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99",
+  "target_id": "proposition"
+}
