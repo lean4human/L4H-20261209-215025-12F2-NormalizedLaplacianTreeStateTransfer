@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215025-12F2-NormalizedLaplacianTreeStateTransfer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite unweighted tree, with adjacency matrix $A$ and diagonal degree matrix $D$. Define its normalized Laplacian $\\mathcal{L}$ and the corresponding continuous-time quantum walk $U(t)$ by\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$\nFor a vertex $a$, let $e_a$ be its coordinate unit vector. Perfect state transfer from $a$ to $b$ means that there exist a real time $\\tau$ and a complex scalar $\\lambda$ with $|\\lambda|=1$ such that $U(\\tau)e_a=\\lambda e_b$.\n\nIs it true that for every such tree with at least four vertices and every pair of distinct vertices $a,b$, there is no perfect state transfer from $a$ to $b$? This is the conjecture excluding the paths on two and three vertices.",
+          "title": "Coutinho–Baptista conjecture on perfect state transfer in trees under the normalized Laplacian",
+          "value": "The conjecture asks whether acyclicity alone rules out exact quantum state transfer under the normalized Laplacian beyond the two small paths."
+        },
+        "zh": {
+          "statement": "设 $T$ 为有限无权树，$A$ 为其邻接矩阵，$D$ 为以各顶点的度为对角元的矩阵。定义归一化拉普拉斯矩阵 $\\mathcal{L}$ 及相应的连续时间量子行走 $U(t)$\n$$\n\\mathcal{L}=D^{-1/2}(D-A)D^{-1/2},\\qquad U(t)=\\exp(it\\mathcal{L}).\n$$\n对顶点 $a$，记其坐标单位向量为 $e_a$。若存在实数时间 $\\tau$ 和满足 $|\\lambda|=1$ 的复数 $\\lambda$，使得 $U(\\tau)e_a=\\lambda e_b$，就称从 $a$ 到 $b$ 发生完美态转移。\n\n对每棵至少有四个顶点的这样的树和任意两个不同顶点 $a,b$，是否都不会发生从 $a$ 到 $b$ 的完美态转移？这是原文排除二顶点和三顶点路径后的猜想。",
+          "title": "Coutinho–Baptista 关于树上归一化拉普拉斯完美态转移的猜想",
+          "value": "本猜想问，在二顶点和三顶点路径之外，无环性是否足以排除归一化拉普拉斯量子行走中的精确态转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Coutinho",
+          "Pedro Ferreira Baptista"
+        ],
+        "locator": "§5, Conclusion, final paragraph, pp. 12–13, with the conjecture on p. 13. See §4, p. 9, for the earlier formulation, §2, p. 2, equation (1) and its preceding definitions for the Hamiltonian and evolution, and §3, p. 4, for the definition of perfect state transfer.",
+        "path": "README.md",
+        "prior_credit": "Coutinho and Baptista proposed the conjecture in their 2022 preprint and proved necessary conditions for transfer on trees in §4. TrureTuring formalized a refutation using a tree on seventeen vertices with perfect state transfer at time $3\\pi$.",
+        "revision": "4a6d988459c61b7351d2c82a91ad239044da3935",
+        "sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99"
+      },
+      "state": "preparing",
+      "target_digest": "5d034309575705b9d75f81c9cd84eb48237d025a8a85dc14300fb58b5a34e493"
+    }
+  }
 }
