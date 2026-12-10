@@ -24,6 +24,30 @@
           "value": "本猜想问，在二顶点和三顶点路径之外，无环性是否足以排除归一化拉普拉斯量子行走中的精确态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "The two small paths are excluded by the size bound. The one-vertex case has no distinct pair. Time zero cannot realize transfer between distinct coordinate states.",
+        "correspondence": {
+          "conclusion": "For every graph and endpoint pair in the stated domain, there is no real time and unit complex phase producing the specified vector equality. The Lean target states this universal exclusion.",
+          "correspondence": "Fin n labels the finite vertex set, IsTree records the tree conditions, and the matrix and vector operations give the paper's formulas. Negating this proposition expresses the later refutation.",
+          "definitions": "Section 2, p. 2 defines the degree-normalized Laplacian and the positive-sign exponential in equation (1). Section 3, p. 4 defines exact transfer of a coordinate state to another up to a complex unit phase.",
+          "hypotheses": "The graphs are finite, undirected and unweighted trees with at least four vertices. The endpoints are distinct and can be in either relation to the bipartition.",
+          "reviewer": "site-review-9V9djEroPlmvqwDcDVK3jAqrcA4HAZdKK08-UeQRjpQ",
+          "scope": "The source conjecture concerns normalized-Laplacian perfect state transfer across both bipartition cases. Section 4 gives necessary conditions and separately recalls a question with the adjacency matrix Hamiltonian.",
+          "source_statement": "The final paragraph of §5, p. 13 of arXiv:2209.04668v1 conjectures that apart from the paths on two and three vertices, no tree admits perfect state transfer under the normalized Laplacian. Section 4, p. 9 introduces the same question."
+        },
+        "dependencies": "The target imports Mathlib for graphs and complex matrix analysis. TrureTuring supplies the pinned declaration used by the disproof submission.",
+        "domains": "The graph is a finite simple undirected tree with natural-number size and vertices indexed by Fin n. The walk takes real times and acts on complex coordinate vectors.",
+        "evidence": {
+          "audit_sha256": "05d7935bd6d8c71e58ed92d32817ac2e4f03f6811ce9d6c857e86df2395c8a26",
+          "owner_pull_request": 1,
+          "proposal_sha256": "205a733f3ef5cb19fd1789dd1b18a19808bec38ae949397037719b5b058a6a87"
+        },
+        "nonvacuity": "The four-vertex path satisfies the size and tree constraints and has distinct endpoints. The pinned 17-vertex tree supplies a pair satisfying the transfer predicate itself.",
+        "preparer": "site-publication-4a6d988459c61b7351d2c82a91ad239044da3935",
+        "reviewer": "site-review-9V9djEroPlmvqwDcDVK3jAqrcA4HAZdKK08-UeQRjpQ",
+        "source_sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99",
+        "target_digest": "5d034309575705b9d75f81c9cd84eb48237d025a8a85dc14300fb58b5a34e493"
+      },
       "source": {
         "authors": [
           "Gabriel Coutinho",
@@ -35,7 +59,7 @@
         "revision": "4a6d988459c61b7351d2c82a91ad239044da3935",
         "sha256": "bd8771c8409248b807eb7b94179dc6aca07258a86687cb575ea4b373747e2e99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d034309575705b9d75f81c9cd84eb48237d025a8a85dc14300fb58b5a34e493"
     }
   }
